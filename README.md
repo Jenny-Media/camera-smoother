@@ -39,6 +39,17 @@ python3.13 -m venv .venv
 ./camera-smoother --help
 ```
 
+To use the [tracked skill](skills/camera-move-smoothing/SKILL.md) from this checkout, first check both `~/.agents/skills` and `~/.codex/skills` for an existing `camera-move-smoothing` entry, including broken links. Keep a single registration. On a fresh Codex setup, run these commands from the checkout root.
+
+```sh
+./camera-smoother --version
+./camera-smoother render --help
+mkdir -p "$HOME/.agents/skills"
+ln -sh "$PWD/skills/camera-move-smoothing" "$HOME/.agents/skills/camera-move-smoothing"
+```
+
+Start a new session. The skill prefers a compatible managed CLI under `${CAMERA_SMOOTHER_INSTALL_HOME:-$HOME}/.local/share/camera-smoother` and otherwise resolves the launcher relative to the linked checkout. If you later want a managed CLI while keeping the checkout skill, choose the installer's `cli` target.
+
 The prototype was exercised on arm64 with FFmpeg 8.1.2, Python 3.13, OpenCV 5.1.0 and NumPy 2.5.5. The optional interpolator uses CPU optical flow. The application runs offline once its dependencies are installed.
 
 ## Analyze, render and review
